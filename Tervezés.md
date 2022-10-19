@@ -17,7 +17,7 @@ A felhasználók a következő interakciókat tudják folytatni a rendszerrel:
  * Regisztrálhatnak a rendszerbe, amivel jogosultságot kapnak a rendszer használatához.
  * Bejelentkezni is tudnak, ha korábban regisztráltak a rendszerbe, ezzel bizonyítják kilétüket és kapnak hozzáférést a szolgáltatáshoz.
  * Előnézetben meg tudják tekinteni a CAFF file-okat az oldalon.
- * Tudnak kommnentelni egy-egy file-hoz az oldalon.
+ * Tudnak kommentelni egy-egy file-hoz az oldalon.
  * Az oldalon tudnak keresést indítani, amivel szűrhetik a megjelenített file-okat.
  * Tudnak CAFF file-t feltölteni az oldalra.
  * Fizetés útján tudnak letölteni is az oldalról.
@@ -28,7 +28,7 @@ A felhasználók a következő interakciókat tudják folytatni a rendszerrel:
 
 ### Use-case diagram
 
-Az alábbi képen a felhasználók, illetve adminisztrátorok felhasználási szcenárióit ábrázoltuk.
+Az alábbi képen a felhasználók, illetve adminisztrátorok felhasználói szcenárióit ábrázoltuk.
 
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/security.png)
 
@@ -40,19 +40,19 @@ Az alábbi képen a felhasználók, illetve adminisztrátorok felhasználási sz
 A fenti ábrán látható a rendszer és környezetének határai. A felhasználók, adminisztrátorok lépnek interakcióba a rendszerrel. A tőlük érkező inputok, viselkedések a rendszer határain túl vannak, hiszen ezt nem lehet szabályozni, a velük történő együttműködés kérdéseket vet fel. Ennek megfelelően ez egy kritikus pont, amit szaggatott piros vonallal látszik az ábrán. Ehhez hasonlóan a rendszernek szüksége van a felhasználók, illetve a file-ok adataira is, így ezekhez is biztosítani kell a kapcsolatot a rendszer felé. A felhasználókat pedig csak a számukra releváns adattal kell összekapcsolni.
 
 ## Biztonsági követelmények
- A CIA és AAA elveket alapán:
+ A CIA és AAA elvek alapján:
   * Bizalmasság
     * A felhasználók adatait csak ők maguk, illetve az adminisztrátorok láthatják. Az adminisztrátorok számára is szükséges ez, hiszen nekik lehetőségük kell legyen a felhasználó törlésére, ehhez pedig el kell tudniuk érni a felhasználó adatait, hogy lássák azt.
     * A felhasználók csak a saját adataikat láthatják, hiszen mások adatainak megismerése nem szükséges a rendszer használatához.
-    * A webshopon keresztül a felhasználók és adminisztrátotok egyaránt hozzáférnek a CAFF file-ok előnézetéhez, tehát ehhez a hozzáférést biztosítani kell számukra. Tudnak keresni és előnézetet megtekinteni.
+    * A webshopon keresztül a felhasználók és adminisztrátorok egyaránt hozzáférnek a CAFF file-ok előnézetéhez, tehát ehhez a hozzáférést biztosítani kell számukra. Tudnak keresni és előnézetet megtekinteni.
   * Integritás
     * A felhasználóknak nincs semmilyen felhasználókkal kapcsolatos módosítási képessége. A felhasználók eltávolítására csak az adminisztrátorok képesek.
      * A CAFF file-ok módosítására és törlésére az adminisztrátorok képesek.
-     * CAFF file-okat feltölteni, letölteni, keresni is tud a felhas
+     * CAFF file-okat feltölteni, letölteni, keresni is tud a felhasználó.
   * Elérhetőség
     * A rendszer, mivel webshopról van szó, 0-24 elérhetőnek kell lennie a felhasználók és adminisztrátorok számára is.
   * Autentikáció
-    * Csak regisztrált felhasználók férhetnek hozzá a rendszerhez és csak bejelentkezés után. Adminisztrátoknak szintén szükséges a bejelentkezés alapján történő azonosítás a rendszer használata előtt.
+    * Csak regisztrált felhasználók férhetnek hozzá a rendszerhez és csak bejelentkezés után. Adminisztrátoroknak szintén szükséges a bejelentkezés alapján történő azonosítás a rendszer használata előtt.
   * Autorizáció
     * Letöltés csak a szükséges pénzügyi tranzakció elvégzése után lehetséges a felhasználóknak.
     * Bejelentkezés után az adott felhasználó, adminisztrátor a saját szerepkörének megfelelő cselekvéseket hajthat végre.
@@ -74,12 +74,12 @@ Alább a STRIDE keretrendszer szerint szedtük össze a fenyegetett területeket
    * felhasználó módosítani akarja a CAFF file-okat
    * felhasználó törölni akar más felhasználót, pedig ezt csak adminisztrátor teheti meg
  * Hamisítás - belső folyamatok információáramlása, adattár 
-   * adatbázisok tartalmának módosítás, jogtalan módosítások: felhasználók szerepkörének módosítása, CAFF file-ok korrupciója
+   * adatbázisok tartalmának módosítása, jogtalan módosítások: felhasználók szerepkörének módosítása, CAFF file-ok korrupciója
  * Tevékenységek letagadása -
  * Információ szivárgás - belső folyamatok, tárolt adatok, adatáramlás
    * felhasználók adatainak megszerzése, jogtalan hozzáférés CAFF file-okhoz, belső információkhoz
  * Szolgáltatás megtagadás
-   * a rendszer és a szolgáltatás múködésének szabotálása, amivel működésképtelenné, ezáltal értéktelenné teszik a rendszert
+   * a rendszer és a szolgáltatás működésének szabotálása, amivel működésképtelenné, ezáltal értéktelenné teszik a rendszert
  * Jogosultsági szint emelése - jogtalanul olyan funkciókhoz való hozzáférés, ami nem lehetséges szerepek szerint:
    * felhasználó fizetés nélkül szeretné letölteni a file-okat
    * felhasználó szeretne más felhasználót törölni
@@ -99,13 +99,13 @@ Az alábbi alfejezetben a rendszer felépítésével, viselkedésével kapcsolat
 
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/component.png)
 
-A rendszer kilenc interfészt nyújt a felhasználók számára, ezek közül a törlés és módosítás csak az Admin felhasználóknak érhető el.
+A rendszer kilenc interfészt nyújt a felhasználók számára, ezek közül a törlés és módosítás csak az adminisztrátor felhasználóknak érhető el.
 * <b>Preview</b>: Ezen az interfészen keresztül tudják a felhasználók és adminisztrátorok megtekinteni a file-okat a webshopon keresztül.
 * <b>Comment</b>: Ezen az interfészen keresztül tudnak a felhasználók és adminisztrátorok kommentelni az adott file-hoz.
 * <b>Search</b>: Ezen az interfészen keresztül tudnak a felhasználók és adminisztrátorok keresést indítani a file-ok között.
 * <b>Purchase</b>: Ezen az interfészen keresztül tudnak a felhasználók és adminisztrátorok vásárlást indítani a file-ok között.
 * <b>Upload</b>: Ezen az interfészen keresztül tudnak a felhasználók, illetve adminisztrátorok file-okat feltölteni
-* <b>Modify</b>: Az adminisztrátorok ezen az interfészen keresztül tudják módosítani a felhazn
+* <b>Modify</b>: Az adminisztrátorok ezen az interfészen keresztül tudják módosítani a felhasználók adatait, illetve a CAFF file-ok adatait.
 * <b>Delete</b>: Az adminisztrátorok ezen az interfészen keresztül tudnak file-okat és felhasználókat törölni a rendszerből.
 * <b>Sign up</b>: Ezen az interfészen keresztül tudnak regisztrálni a felhasználók és adminisztrátorok.
 * <b>Sign in</b>: Ezen az interfészen keresztül tudnak bejelentkezni a felhasználók és adminisztrátorok.
@@ -123,7 +123,7 @@ Az alábbi szekvenciadiagramok minden egyes use case-hez levezetik, hogy milyen 
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Sequence%20diagrams/Modify.png)
 ## Előnézet
 ![ ](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Sequence%20diagrams/Preview.png)
-## Vétel és keresés
+## Vásárlás és keresés
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Sequence%20diagrams/Purchase%2C%20search.png)
 ## Bejelentkezés
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Sequence%20diagrams/Sign_in.png)
@@ -136,7 +136,7 @@ Az implementációs fázisban, ergo amikor már a projekt nagy része működők
 
 Első lépésként Unit teszteket fogunk implementálni, hiszen ezek a legkézenfekvőbbek és legegyszerűbbek, illetve nagy részük ki is generálható.
 
-Második lépésként Integrációs teszteket fogunk írni. Sok különböző, de önmagában és működőképes komponense lesz a rendszerünknek, amiknek a viselkedése az integrációs tesztekkel kiválóan ellenőrizhető. Ezután a komponensek egymással való kommunikációját fogjuk tesztelni, ami le is fedi az általunk kézzel írni tervezett teszteket.
+Második lépésként Integrációs teszteket fogunk írni. Sok különböző, de önmagában is működőképes komponense lesz a rendszerünknek, amiknek a viselkedése az integrációs tesztekkel kiválóan ellenőrizhető. Ezután a komponensek egymással való kommunikációját fogjuk tesztelni, ami le is fedi az általunk kézzel írni tervezett teszteket.
 
 Ha ez mind megvan szeretnénk integrálni a SonarCloud-ot, amivel legfőképpen a biztonsági réseket és megbízhatóságot fogjuk ellenőrizni. 
 

@@ -26,7 +26,7 @@ A felhasználók a következő interakciókat tudják folytatni a rendszerrel:
  * Tud felhasználót törölni.
  * Tud CAFF file-okat törölni, illetve módosítani.
 
-## Use-case diagram
+### Use-case diagram
 
 Az alábbi képen a felhasználók, illetve adminisztrátorok felhasználási szcenárióit ábrázoltuk.
 

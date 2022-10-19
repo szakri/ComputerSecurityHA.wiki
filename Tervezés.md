@@ -1,29 +1,41 @@
 A tervezési fázisban el kellett készítenünk a rendszer architektúrális terveit, különböző ábrákat, szekvencia diagramokat és tesztelési tervét.
 
-# Elkészült tervek
+# Követelmények
 
-## Komponens diagram
-
-![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/component.png)
-
-A rendszer kilenc interfészt nyújt a felhasználók számára, ezek közül a törlés és módosítás csak az Admin felhasználóknak érhető el. **TODO további magyarázat esetleg**
+  * felhasználóknak kell tudni regisztrálni és belépni
+  * felhasználóknak kell tudni CAFF fájlt feltölteni, letölteni, keresni
+  * felhasználóknak kell tudni CAFF fájlhoz megjegyzést hozzáfűzni
+  * a rendszerben kell lennie adminisztrátor felhasználónak, aki tud adatokat módosítani, törölni
 
 ## Use-case diagram
 
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/security.png)
 
-**TODO további magyarázat esetleg**
+# Biztonsági követelmények
 
+  * Bizalmasság
+  * Integritás
+  * Elérhetőség
+  * Autentikáció
+  * Autorizáció
+  * Auditálás
 ## Adatfolyam ábra
 
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/system.png)
 
-**TODO további magyarázat esetleg**
+# Architektúra tervek
 
-# Szekvencia diagrammok
+## A rendszer architektúrája
+
+![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/component.png)
+
+A rendszer kilenc interfészt nyújt a felhasználók számára, ezek közül a törlés és módosítás csak az Admin felhasználóknak érhető el. **TODO további magyarázat esetleg**
+
+
+# A rendszer viselkedése
 ## Komment
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Sequence%20diagrams/CommentFinal.png)
-## Fájl tölrése
+## Fájl törlése
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Sequence%20diagrams/DeleteFilesFinal.png)
 ## Felhasználó törlése
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Sequence%20diagrams/DeleteUserDataFinal.png)

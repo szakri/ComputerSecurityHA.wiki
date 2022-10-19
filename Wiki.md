@@ -1,0 +1,6 @@
+
+# Tervezés
+
+[Tervezés dokumentum](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Tervez%C3%A9s.pdf)
+
+[Tesztelési terv](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Tesztel%C3%A9si%20terv.pdf)

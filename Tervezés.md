@@ -33,13 +33,13 @@ Az alábbi képen a felhasználók, illetve adminisztrátorok felhasználási sz
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/security.png)
 
 
-## Rendszer és környezete:
+## Rendszer és környezete
 
 ![](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/systemAndEnvironment.png)
 
 A fenti ábrán látható a rendszer és környezetének határai. A felhasználók, adminisztrátorok lépnek interakcióba a rendszerrel. A tőlük érkező inputok, viselkedések a rendszer határain túl vannak, hiszen ezt nem lehet szabályozni, a velük történő együttműködés kérdéseket vet fel. Ennek megfelelően ez egy kritikus pont, amit szaggatott piros vonallal látszik az ábrán. Ehhez hasonlóan a rendszernek szüksége van a felhasználók, illetve a file-ok adataira is, így ezekhez is biztosítani kell a kapcsolatot a rendszer felé. A felhasználókat pedig csak a számukra releváns adattal kell összekapcsolni.
 
-## Biztonsági követelmények:
+## Biztonsági követelmények
  A CIA és AAA elveket alapán:
   * Bizalmasság
     * A felhasználók adatait csak ők maguk, illetve az adminisztrátorok láthatják. Az adminisztrátorok számára is szükséges ez, hiszen nekik lehetőségük kell legyen a felhasználó törlésére, ehhez pedig el kell tudniuk érni a felhasználó adatait, hogy lássák azt.
@@ -85,7 +85,7 @@ Alább a STRIDE keretrendszer szerint szedtük össze a fenyegetett területeket
    * felhasználó szeretne más felhasználót törölni
 
 
-## Biztonsági célok:
+## Biztonsági célok
  * Szerepkör alapú hozzáférés védelem
  * Felhasználói fiókok, hozzájuk tartozó adatok megfelelő kezelése
  * Biztonságos adattárolás

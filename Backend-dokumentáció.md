@@ -1,0 +1,2 @@
+# Backend dokumentáció
+A dokumentáció html formában [itt](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Backend/swagger%20OpenAPI.json) található meg, míg az OpenAPI json fájl [itt](https://github.com/szakri/ComputerSecurityHA/blob/develop/Documents/Backend/swagger.html).

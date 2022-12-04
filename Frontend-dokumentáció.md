@@ -8,9 +8,14 @@ Sikeres authentikáció esetén automatikusan tovább navigál a főképernyőre
 
 > <img src="https://github.com/szakri/ComputerSecurityHA/blob/frontend_dev/screenshots/main.png" width=70%>
 
-Illetve itt található egy keresőmező is, amellyel név alapján tud a felhasználó keresni a CAFF fájlok között. Amennyiben létezik ilyen nevű fájl, egy szűrt lista jelenik meg a találatokkal. Az X (clear) ikonra kattintva a újra megjelenik a teljes lista.
+Itt található egy keresőmező is, amellyel név alapján tud a felhasználó keresni a CAFF fájlok között. Amennyiben létezik ilyen nevű fájl, egy szűrt lista jelenik meg a találatokkal. Az X (clear) ikonra kattintva a újra megjelenik a teljes lista.
 
 > <img src="https://github.com/szakri/ComputerSecurityHA/blob/frontend_dev/screenshots/search.png" width=70%>
+
+Ezen az oldalon található egy feltöltés opció is a jobb felső sarokban. Erre kattinva egy dialógusablak jelenik meg az oldal felett, ahol lehet tallózni a feltölteni kívánt fájlt. Az Upload gombra kattintva a fájl feltöltődik és a dialógusablak bezár. A főoldalon található lista frissül a feltöltött fájllal. Hiba esetén a felhasználót snackbar-üzenetben értesítjük a hibáról.
+
+> <img src="https://github.com/szakri/ComputerSecurityHA/blob/frontend_dev/screenshots/upload.png" width=70%>
+
 
 Egy CAFF fájlt kiválasztva a felhasználó a fájl részletes oldalára kerül. Itt is látható a CAFF fájl előnézete, jobb oldalt pedig az adatai: név, a feltöltő neve, az ára, és egy gomb a vásárláshoz (Purchase - ekkor a fájl automatikusan letöltődik). Illetve tartozik minden CAFF-hoz egy komment szekció is. A komment elküldése esetén a meglévő kommentek listája automatikusan frissül.
 

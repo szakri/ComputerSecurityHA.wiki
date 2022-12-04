@@ -1,18 +1,18 @@
-A házi feladat megvalósítása során a CAFF webshop-hoz egy Angular frontend-et készítettünk. 
+A házi feladat megvalósítása során a CAFF webshop-hoz egy Angular frontend-et készítettünk. Az egységes kinézet érdekében Angular Material-t használtunk.
 
-A felhasználót egy authentikációs képernyő fogadja, ahol tud regisztrálni, illetve bejelentkezni.
+Az oldal megnyitásakor a felhasználót egy authentikációs képernyő fogadja, ahol tud regisztrálni, illetve bejelentkezni. Sikertelen authentikáció esetén a felhasználót egy snackbar-on keresztül tájékoztatjuk a hibaüzenetről. Regisztráció esetén az a bejelentkeztetés automatikusan megtörténik.
 
 > <img src="https://github.com/szakri/ComputerSecurityHA/blob/frontend_dev/screenshots/auth.png" width=70%>
 
-Sikeres authentikáció esetén automatikusan tovább navigál a főképernyőre, ahol a webshop-ban lévő CAFF fájlok előnézete látszik.
+Sikeres authentikáció esetén automatikusan tovább navigál a főképernyőre, ahol a webshop-ban lévő CAFF fájlok előnézete látszik. A  jobb felső sarokban szereplő icon-ra kattintva jelentkezhet ki a felhasználó. Ekkor a bejelentkeztető oldalra irányítja vissza a felhasználót a rendszer.
 
 > <img src="https://github.com/szakri/ComputerSecurityHA/blob/frontend_dev/screenshots/main.png" width=70%>
 
-Illetve itt található egy keresőmező is, amellyel név alapján tud a felhasználó keresni a CAFF fájlok között. Sikeres találat esetén egy szűrt lista jelenik meg.
+Illetve itt található egy keresőmező is, amellyel név alapján tud a felhasználó keresni a CAFF fájlok között. Amennyiben létezik ilyen nevű fájl, egy szűrt lista jelenik meg a találatokkal. Az X (clear) ikonra kattintva a újra megjelenik a teljes lista.
 
 > <img src="https://github.com/szakri/ComputerSecurityHA/blob/frontend_dev/screenshots/search.png" width=70%>
 
-Egy CAFF fájlt kiválasztva a felhasználó a fájl részletes oldalára kerül. Itt is látható a CAFF fájl előnézete, jobb oldalt pedig az adatai: név, a feltöltő neve, az ára, és egy gomb a vásárláshoz (Purchase - ekkor a fájl automatikusan letöltődik). Illetve tartozik minden CAFF-hoz egy komment szekció is.
+Egy CAFF fájlt kiválasztva a felhasználó a fájl részletes oldalára kerül. Itt is látható a CAFF fájl előnézete, jobb oldalt pedig az adatai: név, a feltöltő neve, az ára, és egy gomb a vásárláshoz (Purchase - ekkor a fájl automatikusan letöltődik). Illetve tartozik minden CAFF-hoz egy komment szekció is. A komment elküldése esetén a meglévő kommentek listája automatikusan frissül.
 
 > <img src="https://github.com/szakri/ComputerSecurityHA/blob/frontend_dev/screenshots/details.png" width=70%>
 
@@ -29,4 +29,4 @@ Módosítás esetén is felugrik egy dialógus ablak, ahol egy szövegmezőben m
 > <img src="https://github.com/szakri/ComputerSecurityHA/blob/frontend_dev/screenshots/modify.png" width=70%>
 
 ## Biztonság
-A frontend https kéréseket keresztül kommunikál a backend-del. Ezen kívül bejelentkezés és regisztráció során a felhasználó kap egy JWT tokent, amelyet a frontend minden HTTP kérés fejlécébe beilleszt az 'Authorization' mező értékének, így biztosítva, hogy csak authentikált felhasználók tudjanak kéréseket küldeni a backend felé.
+A frontend https kéréseket keresztül kommunikál a backend-del. Ezen kívül bejelentkezés és regisztráció során a felhasználó kap egy JWT tokent, amelyet a frontend minden HTTP kérés fejlécébe beilleszt az 'Authorization' mező értékének, így biztosítva, hogy csak authentikált felhasználók tudjanak kéréseket küldeni a backend felé. Authentikáció nélkül az oldalak elérése is le van korlátozva, ha valaki az URL módosításával próbálkozna, úgy a bejelentkeztető oldalra navigál a rendszer.
